@@ -1,13 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Personal Learning Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg,#141e30,#243b55);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input, select, button {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #00ff88;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #answer {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 40px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🤖 AI Personal Learning Assistant</h2>
+
+<input type="text" id="question" placeholder="Ask your question...">
+
+<select id="mode">
+  <option value="normal">Normal Mode</option>
+  <option value="simple">Explain Simple</option>
+</select>
+
+<button onclick="askAI()">Submit</button>
+
+<div id="answer"></div>
+
+</div>
+
 <script>
+let questionCount = localStorage.getItem("count") || 0;
+
 async function askAI() {
-  const question = document.getElementById("question").value;
+  const question = document.getElementById("question").value.trim();
   const mode = document.getElementById("mode").value;
   if (!question) return;
 
   document.getElementById("answer").innerText = "Thinking... 🤔";
 
   try {
-    const response = await fetch("/ask", {   // <- путь на твой сервер
+    const response = await fetch("/ask", {  // <- твой сервер
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question, mode })
@@ -21,6 +89,11 @@ async function askAI() {
     console.error(error);
   }
 
+  questionCount++;
+  localStorage.setItem("count", questionCount);
   document.getElementById("question").value = "";
 }
 </script>
+
+</body>
+</html>
