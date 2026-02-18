@@ -1,0 +1,26 @@
+<script>
+async function askAI() {
+  const question = document.getElementById("question").value;
+  const mode = document.getElementById("mode").value;
+  if (!question) return;
+
+  document.getElementById("answer").innerText = "Thinking... 🤔";
+
+  try {
+    const response = await fetch("/ask", {   // <- путь на твой сервер
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode })
+    });
+
+    const data = await response.json();
+    document.getElementById("answer").innerText = data.answer;
+
+  } catch (error) {
+    document.getElementById("answer").innerText = "Error connecting to API ❌";
+    console.error(error);
+  }
+
+  document.getElementById("question").value = "";
+}
+</script>
